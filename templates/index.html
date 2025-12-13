@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction Material Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('../static/images/top.png'); /* Add your wallpaper image */
+            background-size: cover; /* Make the background cover the entire page */
+            color: white; /* Change text color for contrast */
+            margin: 0; /* Remove default margin */
+        }
+
+        .navbar {
+            background-color: gray; /* Blue background for the navbar */
+            padding: 5px ; /* Spacing around the navbar */
+            position: fixed; /* Fixed position at the top */
+            width: 100%; /* Full width */
+            top: 0; /* Align to the top */
+            z-index: 1000; /* Ensure it appears above other content */
+            display: flex; /* Use flexbox for alignment */
+            justify-content: center; 
+        }
+
+         .navbar h1 {
+            margin: 7; /* Remove default margin */
+            font-size: 18px; /* Adjust font size */
+        }
+    
+
+        .nav-item a {
+            color: black;
+            text-decoration: none;
+            display: block; /* Full width of the item */
+            padding: 5px; /* Add padding for better clickability */
+            font-size: 12px; /* Reduced font size */
+        }
+
+        .nav-item a:hover {
+            background-color: rgba(191, 191, 191); /* Highlight on hover */
+        }
+
+        .container {
+            width: 400px; /* Set fixed width for centering */
+            margin: 100px auto; /* Center horizontally with margin */
+            background: rgba(0, 0, 0, 0.7); /* Semi-transparent for readability */
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            text-align: center; /* Center text inside the container */
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        .footer, .about {
+            background: rgba(0, 0, 0, 0.8); /* Semi-transparent background */
+            padding: 20px;
+            margin: 20px;
+            border-radius: 5px;
+            text-align: center; /* Center text */
+        }
+
+        .footer {
+            margin-top: 50px; /* Ensure footer is below other content */
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <ul id="nav" class="navbar-nav" style="list-style: none; display: flex; padding: 0;">
+            <h1>CONSTRUCTION MATERIAL CALCULATOR </h1>
+        </ul>
+    </div>
+
+    <div class="container" id="calculator">
+        <form method="POST" action="/">
+            
+            <p><h4> Input the area of your building. The calculations would be performed in square meters.</h4></p>
+
+            <label for="area">Area (m):</label> 
+            <input type="number" id="area" name="area" required> 
+            <br>
+
+            <label for="material">Select Material:</label> 
+            <select id="material" name="material">
+                <option value="Select Option">Select Option</option>
+                <option value="blockwork">Blockwork</option>
+                <option value="concrete">Concrete</option>
+                <option value="plastering">Plastering</option>
+            </select>
+            <br> <br>
+
+            <button type="submit">Calculate</button> 
+            <button type="submit">Reset</button>
+        </form> 
+        <br>
+
+
+        <div id="results">
+            {% if results %}
+                <h3>Estimated Materials</h3>
+                <p>{{ results|safe }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+
+    <div class="about" id="about">
+        <h2>About Us</h2>
+        <p>We provide accurate estimates for construction materials to enhance your project planning. With our extensive industry knowledge and intuitive tools, we ensure that both DIY enthusiasts and professional contractors receive the accurate information necessary for effective project management. Our dedication to customer satisfaction inspires us to provide reliable estimates and valuable resources, empowering you to make informed choices while keeping your projects on schedule and within budget. Thank you for trusting us to support your building endeavors! </p>
+    </div>
+
+
+    <div class="footer" id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: m.tagoe@gmail.com</p>
+        <p>Address: M.TAGOE, Build City, BC 12345</p>
+        <p>Phone: (+233) 240 624 237</p>
+    </div>
+</body>
+</html>
